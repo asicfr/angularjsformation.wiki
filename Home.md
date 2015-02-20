@@ -1,10 +1,10 @@
 # Formation Angularjs
 
 
-## bases javascript
+## Les bases javascript
 voir powerpoint 
 
-## principes d'angularjs (mvvm / visual object - spa)
+## Principes d'angularjs
 
 Le framework Angularjs est un stack complète javascript fonctionnant dans les navigateurs modernes.  
 Il est basé sur les éléments suivants :
@@ -15,13 +15,13 @@ Il est basé sur les éléments suivants :
 Avec Angularjs seul il vous est possible de créer de A à Z une application complète mettant en oeuvre l'essentiel des fonctionnalités du Web.  
 
 Faisons un tour sur le site d'angularjs afin de voir les ressources qu'il offre :
-[[https://angularjs.org/]]
+[Site d'angularjs](https://angularjs.org/)
 
 
 ## structure de base pour démarrer le développement d'une application Angularjs
 
 
-## ctrl et scope
+## Contrôleur et scope
 
 Le contrôleur va permettre de porter le modèle en enrichissant le scope.  
 Le scope doit être vu comme un contexte que la vue utilisera pour récupérer les données ou lancer des traitements.  
@@ -30,10 +30,6 @@ Angularjs passera à la fonction contrôleur un nouveau scope.
 
 Il faut prendre l'habitude de stocker toutes vos variables locales dans une variable racine du scope.  
 Ainsi on peut partir sur le code suivant pour créer un controleur :  
-
-
-### modèle de code
-
 
 ## vue
 La vue s'appuie sur une structure Html enrichie.  
@@ -49,42 +45,45 @@ Avec ces différents éléments, vous allez ainsi définir directement dans la v
 
 1er exercice : 
 * créer un compte sur jsfiddle.net OU partir sur bracket OU eclipse (pas trop conseillé)
-* forker l'exemple de base : [[http://jsfiddle.net/asicfr/kotvLmt4/ | base]]
+* forker l'exemple de base : [structure de base](http://jsfiddle.net/asicfr/kotvLmt4/)
 ** détaillons ensemble le code de cette structure
 * créer un contrôleur
 * définissez y votre modèle contenant votre prénom
 * afficher cette donnée dans un champ texte modifiable
-* [[http://jsfiddle.net/asicfr/6xLLxzdk/ | variante #1]] ajouter un 2eme champ pointant sur le prénom
-* [[http://jsfiddle.net/asicfr/5pxwu3k1/ | variante #2]] ajouter dans la vue un autre bloc géré par le contrôleur 
-* [[http://jsfiddle.net/asicfr/tz3f1psL/ | variante #3]] utiliser une fonction javascript pour afficher dans les accolades le prenom, et ajouter des traces dans cette fonction
+* [variante #1](http://jsfiddle.net/asicfr/6xLLxzdk/) ajouter un 2eme champ pointant sur le prénom
+* [variante #2](http://jsfiddle.net/asicfr/5pxwu3k1/) ajouter dans la vue un autre bloc géré par le contrôleur 
+* [variante #3](http://jsfiddle.net/asicfr/tz3f1psL/) utiliser une fonction javascript pour afficher le prenom dans les accolades
 
 
-
-## Injection, isolation 
+## Injection, isolation etc.
 
 Best practices pour éviter les conflits, mieux protéger votre code et le rendre portable et facile à maintenir.
 
 
 
 
-## les tests unitaire
+## Les tests unitaire
 ### modèle de code
 
 
-## vues et routes
+## Vues et routes
 ### modèle de code
 
-## service
+## Service
 ### modèle de code
 
-## ajax et promesses
+## Ajax et promesses
 
 
-## filtre
+## Filtre
 ### modèle de code
 
-## factory
+## Factory
 ### modèle de code
 
-## directive
+## Directive
 ### modèle de code
+
+## Intercepteur
+
+## Gestion des évenements
