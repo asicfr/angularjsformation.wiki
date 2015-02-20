@@ -25,6 +25,9 @@ Faisons un tour sur le site d'angularjs afin de voir les ressources qu'il offre 
 
 Le contrôleur va permettre de porter le modèle en enrichissant le scope.  
 Le scope doit être vu comme un contexte que la vue utilisera pour récupérer les données ou lancer des traitements.  
+Le contrôleur est juste une fonction qu'Angularjs va appeler à chaque fois qu'une vue s'appuiera sur lui.  
+Angularjs passera à la fonction contrôleur un nouveau scope.  
+
 Il faut prendre l'habitude de stocker toutes vos variables locales dans une variable racine du scope.  
 Ainsi on peut partir sur le code suivant pour créer un controleur :  
 
@@ -46,13 +49,14 @@ Avec ces différents éléments, vous allez ainsi définir directement dans la v
 
 1er exercice : 
 * créer un compte sur jsfiddle.net OU partir sur bracket OU eclipse (pas trop conseillé)
-* forker l'exemple de base : http://jsfiddle.net/asicfr/6xLLxzdk/
+* forker l'exemple de base : [[http://jsfiddle.net/asicfr/kotvLmt4/ | base]]
 ** détaillons ensemble le code de cette structure
 * créer un contrôleur
 * définissez y votre modèle contenant votre prénom
 * afficher cette donnée dans un champ texte modifiable
-* variante #1 ajouter un 2eme champ pointant sur le prénom
-* variante #2 utiliser une fonction javascript pour afficher dans les accolades le prenom
+* [[http://jsfiddle.net/asicfr/6xLLxzdk/ | variante #1]] ajouter un 2eme champ pointant sur le prénom
+* [[http://jsfiddle.net/asicfr/5pxwu3k1/ | variante #2]] ajouter dans la vue un autre bloc géré par le contrôleur 
+* [[http://jsfiddle.net/asicfr/tz3f1psL/ | variante #3]] utiliser une fonction javascript pour afficher dans les accolades le prenom, et ajouter des traces dans cette fonction
 
 
 
