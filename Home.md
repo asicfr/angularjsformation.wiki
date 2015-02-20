@@ -2,6 +2,8 @@
 
 
 ## bases javascript
+voir powerpoint 
+
 ## principes d'angularjs (mvvm / visual object - spa)
 
 Le framework Angularjs est un stack complète javascript fonctionnant dans les navigateurs modernes.  
@@ -43,11 +45,15 @@ Avec ces éléments, il va être simple de gérer l'affichage et la manipulation
 Avec ces différents éléments, vous allez ainsi définir directement dans la vue quelles données de votre modèle vous souhaitez utiliser, angularjs se chargera du reste en synchronisant ce modèle et la vue (binding bi-directionnel).  
 
 1er exercice : 
-* créer un compte sur jsfiddle.net
-* forker l'exemple de base
+* créer un compte sur jsfiddle.net OU partir sur bracket OU eclipse (pas trop conseillé)
+* forker l'exemple de base : http://jsfiddle.net/asicfr/6xLLxzdk/
+** détaillons ensemble le code de cette structure
 * créer un contrôleur
 * définissez y votre modèle contenant votre prénom
 * afficher cette donnée dans un champ texte modifiable
+* variante #1 ajouter un 2eme champ pointant sur le prénom
+* variante #2 utiliser une fonction javascript pour afficher dans les accolades le prenom
+
 
 
 ## Injection, isolation 
