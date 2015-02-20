@@ -31,7 +31,7 @@ Angularjs passera à la fonction contrôleur un nouveau scope.
 Il faut prendre l'habitude de stocker toutes vos variables locales dans une variable racine du scope.  
 Ainsi on peut partir sur le code suivant pour créer un controleur :  
 
-## vue
+## Vue
 La vue s'appuie sur une structure Html enrichie.  
 Pour une application simple, pas besoin de manipuler le dom en utilisant Jquery par exemple.  
 La plupart du temps, il vous suffit d'utiliser des directives :  
@@ -39,23 +39,29 @@ La plupart du temps, il vous suffit d'utiliser des directives :
 des double accolades :  
     {{ maVariable }}
 et des expressions comme valeur pour ces directives et ces accolades.  
-
+L'intérêt est déjà de ne pas avoir à gérer
 Avec ces éléments, il va être simple de gérer l'affichage et la manipulation de données de complexité moyenne.  
 Avec ces différents éléments, vous allez ainsi définir directement dans la vue quelles données de votre modèle vous souhaitez utiliser, angularjs se chargera du reste en synchronisant ce modèle et la vue (binding bi-directionnel).  
 
 1er exercice : 
-* créer un compte sur jsfiddle.net OU partir sur bracket OU eclipse (pas trop conseillé)
+* créer un compte sur jsfiddle.net OU partir sur bracket OU eclipse (pas trop conseillé) OU yeoman (long)
 * forker l'exemple de base : [structure de base](http://jsfiddle.net/asicfr/kotvLmt4/)
 ** détaillons ensemble le code de cette structure
 * créer un contrôleur
-* définissez y votre modèle contenant votre prénom
-* afficher cette donnée dans un champ texte modifiable
+* ajouter au scope une propriété pour renseigner votre prénom
+* afficher cette donnée dans un champ texte modifiable et dans un bloc d'affichage avec accolades
 * [variante #1](http://jsfiddle.net/asicfr/6xLLxzdk/) ajouter un 2eme champ pointant sur le prénom
 * [variante #2](http://jsfiddle.net/asicfr/5pxwu3k1/) ajouter dans la vue un autre bloc géré par le contrôleur 
 * [variante #3](http://jsfiddle.net/asicfr/tz3f1psL/) utiliser une fonction javascript pour afficher le prenom dans les accolades
 
 
 ## Injection, isolation etc.
+
+Tout composant d'angularjs est défini à travers une clé.  
+Cette clé est utilisée ensuite pour récupérer le composant depuis un autre composant.  
+Par exemple, dans l'exercice précédent, "$scope" est explicitement déclaré comme dépendance de notre contrôleur.  
+On pourrait utiliser une syntaxe plus simple sans donner explicitement la clé de cette dépendance.  
+Angularjs se débrouille alors aec le nom de la variable, mais cela ne fonctionne plus dès lors que l'on minifie notre code.  
 
 Best practices pour éviter les conflits, mieux protéger votre code et le rendre portable et facile à maintenir.
 
