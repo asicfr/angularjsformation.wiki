@@ -7,43 +7,74 @@
 Le framework Angularjs est un stack complète javascript fonctionnant dans les navigateurs modernes.  
 Il est basé sur les éléments suivants :
 * les SPA (Single Page Application)
-* le pattern MVC / MVVM (Model View ViewModel ou visual Object)
+* le pattern MVC / MVVM (Model View ViewModel ou visual Object) pour dissocier le dom de la logique de l'application
 * un data binding bi-directionnel entre la vue et le modèle
+
+Avec Angularjs seul il vous est possible de créer de A à Z une application complète mettant en oeuvre l'essentiel des fonctionnalités du Web.  
+
+Faisons un tour sur le site d'angularjs afin de voir les ressources qu'il offre :
+[[https://angularjs.org/]]
+
+
+## structure de base pour démarrer le développement d'une application Angularjs
+
+
+## ctrl et scope
+
+Le contrôleur va permettre de porter le modèle en enrichissant le scope.  
+Le scope doit être vu comme un contexte que la vue utilisera pour récupérer les données ou lancer des traitements.  
+Il faut prendre l'habitude de stocker toutes vos variables locales dans une variable racine du scope.  
+Ainsi on peut partir sur le code suivant pour créer un controleur :  
+
+
+### modèle de code
 
 
 ## vue
 La vue s'appuie sur une structure Html enrichie.  
 Pour une application simple, pas besoin de manipuler le dom en utilisant Jquery par exemple.  
-En utilisant les directives :
+La plupart du temps, il vous suffit d'utiliser des directives :  
     data-ng-*
-et les double accolades :
+des double accolades :  
     {{ maVariable }}
-fournies par Angularjs, il va être simple de gérer l'affichage et la manipulation de données de complexité moyenne.  
+et des expressions comme valeur pour ces directives et ces accolades.  
+
+Avec ces éléments, il va être simple de gérer l'affichage et la manipulation de données de complexité moyenne.  
 Avec ces différents éléments, vous allez ainsi définir directement dans la vue quelles données de votre modèle vous souhaitez utiliser, angularjs se chargera du reste en synchronisant ce modèle et la vue (binding bi-directionnel).  
 
 1er exercice : 
+* créer un compte sur jsfiddle.net
+* forker l'exemple de base
 * créer un contrôleur
 * définissez y votre modèle contenant votre prénom
 * afficher cette donnée dans un champ texte modifiable
 
 
-## ctrl et scope
-### modèle de code
+## Injection, isolation 
 
+Best practices pour éviter les conflits, mieux protéger votre code et le rendre portable et facile à maintenir.
 
-## isolation du code, best practices
 
 
 
 ## les tests unitaire
 ### modèle de code
+
+
+## vues et routes
+### modèle de code
+
 ## service
 ### modèle de code
+
+## ajax et promesses
+
+
 ## filtre
 ### modèle de code
+
 ## factory
 ### modèle de code
-## routing
-### modèle de code
+
 ## directive
 ### modèle de code
