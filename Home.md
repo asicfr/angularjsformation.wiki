@@ -43,7 +43,7 @@ L'intérêt est déjà de ne pas avoir à gérer
 Avec ces éléments, il va être simple de gérer l'affichage et la manipulation de données de complexité moyenne.  
 Avec ces différents éléments, vous allez ainsi définir directement dans la vue quelles données de votre modèle vous souhaitez utiliser, angularjs se chargera du reste en synchronisant ce modèle et la vue (binding bi-directionnel).  
 
-1er exercice : 
+Exercices : 
 * créer un compte sur jsfiddle.net OU partir sur bracket OU eclipse (pas trop conseillé) OU yeoman (long)
 * forker l'exemple de base : [structure de base](http://jsfiddle.net/asicfr/kotvLmt4/)
 ** détaillons ensemble le code de cette structure
@@ -63,8 +63,12 @@ Par exemple, dans l'exercice précédent, "$scope" est explicitement déclaré c
 On pourrait utiliser une syntaxe plus simple sans donner explicitement la clé de cette dépendance.  
 Angularjs se débrouille alors aec le nom de la variable, mais cela ne fonctionne plus dès lors que l'on minifie notre code.  
 
-Best practices pour éviter les conflits, mieux protéger votre code et le rendre portable et facile à maintenir.
+Exercices : 
+* récupérer d'autres dépendances ???
 
+Pour éviter les conflits, mieux protéger votre code et le rendre portable et facile à maintenir, il faut :
+* utiliser les IIFE
+* ne pas utiliser de variable global à part angular
 
 
 
