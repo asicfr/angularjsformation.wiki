@@ -20,6 +20,13 @@ Faisons un tour sur le site d'angularjs afin de voir les ressources qu'il offre 
 
 ## structure de base pour démarrer le développement d'une application Angularjs
 
+    // S'isoler a l'aide d'une fonction anonyme auto executable pour ne pas poluer le contexte global
+    (function() {
+     
+    	// Declarer un module en utilisant angular et necessitant global.services
+    	angular.module('mymod', ['global.services']);
+     
+    })();
 
 ## Contrôleur et scope
 
@@ -30,6 +37,30 @@ Angularjs passera à la fonction contrôleur un nouveau scope.
 
 Il faut prendre l'habitude de stocker toutes vos variables locales dans une variable racine du scope.  
 Ainsi on peut partir sur le code suivant pour créer un controleur :  
+
+
+"use strict"; // Utiliser le mode strict globalement pour securiser le code et accelerer l'execution
+ 
+
+    "use strict"; // Utiliser le mode strict globalement pour securiser le code et accelerer l'execution
+     
+    // S'isoler a l'aide d'une fonction anonyme auto executable pour ne pas poluer le contexte global
+    (function() {
+     
+    	// Declarer les controleurs en tant que fonction javascript standard pour favoriser 
+    	// la completion dans les ide et simplifier la comprehension du code javascript
+    	var myCtrl = function($scope, $http, myService) { // 
+    	  $scope.text = myService.publicVar;
+    	};
+     
+    	// Definir explicitement les dependances nécessaires au controleur pour etre insensible a la minification
+    	myCtrl.$inject = ['$scope', '$http', 'myService']; // , 'myService'
+     
+    	// Recuperer un module a l'aide de son nom sans poluer le contexte global de variables inutiles
+    	angular.module('mymod').controller('myctrl', myCtrl);
+     
+    })();
+
 
 ## Vue
 La vue s'appuie sur une structure Html enrichie.  
@@ -42,6 +73,22 @@ et des expressions comme valeur pour ces directives et ces accolades.
 L'intérêt est déjà de ne pas avoir à gérer
 Avec ces éléments, il va être simple de gérer l'affichage et la manipulation de données de complexité moyenne.  
 Avec ces différents éléments, vous allez ainsi définir directement dans la vue quelles données de votre modèle vous souhaitez utiliser, angularjs se chargera du reste en synchronisant ce modèle et la vue (binding bi-directionnel).  
+
+
+Exemple d'include : 
+
+    // index.html :
+    <div data-ng-controller="mycontroller">
+      <div data-ng-include="templateurl"></div>
+    </div>
+     
+    // app.js : 
+    angular.module('mymod', []).controller('mycontroller', ['$scope', function($scope) {
+        $scope.templateurl = 'template1.html';
+    }]);
+     
+    // template1.html :
+    Content of template1.html
 
 Exercices : 
 * créer un compte sur jsfiddle.net OU partir sur bracket OU eclipse (pas trop conseillé) OU yeoman (long)
@@ -80,7 +127,29 @@ Pour éviter les conflits, mieux protéger votre code et le rendre portable et f
 ### modèle de code
 
 ## Service
-### modèle de code
+
+    "use strict"; // Utiliser le mode strict globalement pour securiser le code et accelerer l'execution
+     
+    // S'isoler a l'aide d'une fonction anonyme auto executable pour ne pas poluer le contexte global
+    (function() {
+     
+    	// déclaration d'un module dedie aux services
+    	angular.module('global.services', []);
+     
+    	// Declarer les services en tant que fonction javascript standard pour favoriser 
+    	// la completion dans les ide et simplifier la comprehension du code javascript
+    	var myService = function($http) {
+    	  var privateVar = "inaccessible de l'exterieur";
+    	  this.publicVar = "accessible de l'exterieur";
+    	};
+     
+    	// Definir explicitement les dependances nécessaires au service pour etre insensible a la minification
+    	myService.$inject = ['$http'];
+     
+    	// rattacher le service au module
+    	angular.module('global.services').service('myService', myService);
+     
+    })();
 
 ## Ajax et promesses
 
@@ -92,8 +161,43 @@ Pour éviter les conflits, mieux protéger votre code et le rendre portable et f
 ### modèle de code
 
 ## Directive
-### modèle de code
 
+    (function() {
+        "use strict"; // Utiliser le mode strict globalement pour securiser le code et accelerer l'execution
+     
+        // definir un module dedié pour les directives
+        angular.module('global.directives', []);
+     
+        // Declarer les directives en tant que fonction javascript standard pour favoriser
+        // la completion dans les ide et simplifier la comprehension du code javascript
+        var myDirective = function() {
+            // fonction link de la directive
+            var mylink = function(scope, element, attrs) {
+                // cette étape post link permet d'avoir accès à l'élement html sur lequel porte la directive,
+                // aux attributs de la directive ... 
+                element.addClass("myStyle"); // ajoute un style sur l'element
+            };
+     
+            // fonction controleur de la directive
+            var mycontroller = function($scope) {
+                $scope.myvalue = Math.random().toString(36).replace(/[^a-z]+/g, '').substr(0, 5);
+            };
+            mycontroller.$inject = ['$scope']; // injection explicite des dépendances, obligatoire avec ng-strict-di app
+     
+            // on renvoie la definition de la directive
+            return {
+                restrict: "AE", // utilisable en tant qu'attribut ou à l'aide d'un élement html (tag)
+                scope: {}, // utilisez toujours un scope privé pour la directive afin de l'isoler
+                template: "service result : {{myvalue}}", // template inline, utiliser plutot un template externalisé
+                link: mylink, // declare post link fonction
+                controller: mycontroller // declare controller fonction
+            };
+        };
+     
+        // rattacher la directive au module
+        angular.module("global.directives").directive("myDirective", myDirective);
+     
+    })();
 ## Intercepteur
 
 ## Gestion des évenements
