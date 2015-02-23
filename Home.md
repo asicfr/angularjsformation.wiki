@@ -201,3 +201,74 @@ Pour éviter les conflits, mieux protéger votre code et le rendre portable et f
 ## Intercepteur
 
 ## Gestion des évenements
+
+
+## Exemple complet d'application et directive avec mapping des fonctions métiers :[modifier]
+    
+    (function() {
+        "use strict";
+     
+        // module principal avec une dépendance : global.directives
+        angular.module("myApp", ['global.directives']);
+     
+        // controleur principal
+        var myCtrl = function($scope) {
+            $scope.myCtrlValue = "my ctrl value";
+     
+            // 1ere fonction
+            $scope.myCtrlFunction1 = function() {
+                console.log("call myCtrlFunction1");
+                return "my Ctrl Function 1";
+            };
+     
+            // 2eme fonction
+            $scope.myCtrlFunction2 = function() {
+                console.log("call myCtrlFunction2");
+                return "my Ctrl Function 2";
+            };
+        };
+        myCtrl.$inject = ['$scope']; // définition explicite des dépendances, obligatoire en mode ng-strict-di
+        angular.module("myApp").controller("myCtrl", myCtrl);
+     
+        // -------------------------------------------------------------------------------------------
+        // module des directives
+        angular.module('global.directives', []);
+     
+        // my directive
+        var myDirective = function() {
+            // link function for the directive
+            var mylink = function(scope, element, attrs) {
+                element.addClass("myStyle"); // ajoute un style sur l'element html
+                if (attrs.declareService) { // check attributs
+                    console.log("declare-service=" + attrs.declareService);
+                } else {
+                    console.log("declare-service=empty");
+                }
+            };
+     
+            // controleur de la directive        
+            var mycontroller = function($scope) {
+                if ($scope.callThat) {
+                    $scope.myvalue = $scope.callThat();
+                } else {
+                    $scope.myvalue = "binding function not found";
+                }
+            };
+            mycontroller.$inject = ['$scope']; // définition explicite des dépendances, obligatoire en mode ng-strict-di
+     
+            // return la definition de la  directive 
+            return {
+                scope: { // scope privé avec le binding des fonctions externes et des valeurs
+                    'callThat': '&declareService', // fonction externe
+                    'ctrlInfo' : '=declareVariable' // variable externe
+                },
+                template: "service result : {{myvalue}} - <input type='test' ng-model='ctrlInfo' />", // template en ligne
+                link: mylink, // declare link fonction
+                controller: mycontroller // declare controller fonction
+            };
+        };
+     
+        // lie la directive au module des directives
+        angular.module("global.directives").directive("myDirective", myDirective);
+     
+    })();
