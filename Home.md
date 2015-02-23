@@ -110,8 +110,7 @@ Ex :
 
 ```<ul ng-repeat="personne in annuaire | orderBy: 'nom' ">  
    <li>{{personne.nom | uppercase}}</li>  
-</ul>
-```
+</ul>```
 
 
 AngularJS contient de base un certain nombre de filtres : 
