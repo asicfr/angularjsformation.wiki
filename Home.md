@@ -101,6 +101,46 @@ Exercices :
 * [variante #2](http://jsfiddle.net/asicfr/5pxwu3k1/) ajouter dans la vue un autre bloc géré par le contrôleur 
 * [variante #3](http://jsfiddle.net/asicfr/tz3f1psL/) utiliser une fonction javascript pour afficher le prenom dans les accolades
 
+## Filtre
+
+AngularJS permet d'appliquer des post-traitements sur les données à afficher afin par exemple de forcer le texte en majuscule, ou en filtrant certains items suivant un critère.  
+La méthode est simple, il siffut d'utiliser le caractère « | » suivi de la fonction qui transforme la donnée.  
+Ex : 
+
+```<ul ng-repeat="personne in annuaire | orderBy: 'nom' ">
+   <li>{{personne.nom | uppercase}}</li>
+</ul>```
+
+AngularJS contient de base un certain nombre de filtres : 
+* date
+* monnaie 
+* nombre
+* minuscules
+* nombre maximum d’éléments
+* recherche
+* tri
+
+Il est aussi possible de créer son propre filtre en suivant le modèle ci-dessous : 
+'''
+myApp.filter('monFiltre', function () {
+  return function (elem, param1, param2) {
+    var out = '';
+    ...
+    return out;
+  }
+});
+<li ng-repeat="nb in nbs | monFiltre">
+  {{ number }}
+</li>
+'''
+
+Exercices : 
+* créer un contrôleur contenant la liste des nombres suivants : 
+** 35, 10, 100, 25, 80, 41, 60, 11, 17, 20
+** afficher cette liste dans la vue dans l'ordre en utilisant un filtre fourni avec Angularjs
+** [variante #1] créer votre propre filtre pour n'afficher que les éléments inférieurs à 50
+** [variante #2](http://jsfiddle.net/asicfr/nmxbnq7s/) créer votre propre filtre pour n'afficher que les éléments inférieurs à un paramètre passé au filtre
+
 
 ## Injection, isolation etc.
 
@@ -120,11 +160,10 @@ Pour éviter les conflits, mieux protéger votre code et le rendre portable et f
 
 
 ## Les tests unitaire
-### modèle de code
 
 
 ## Vues et routes
-### modèle de code
+
 
 ## Service
 
@@ -154,27 +193,10 @@ Pour éviter les conflits, mieux protéger votre code et le rendre portable et f
 ## Ajax et promesses
 
 
-## Filtre
-
-AngularJS permet d'appliquer des post-traitements sur les données à afficher afin par exemple de forcer le texte en majuscule, ou en filtrant certains items suivant un critère.  
-La méthode est simple, il siffut d'utiliser le caractère « | » suivi de la fonction qui transforme la donnée.  
-Ex : 
-
-`` <ul ng-repeat="personne in annuaire | orderBy: 'nom' ">
-`` <li>{{personne.nom | uppercase}}</li>
-`` </ul>
-
-AngularJS contient de base un certain nombre de filtres : 
-* date
-* monnaie 
-* nombre
-* minuscules
-* nombre maximum d’éléments
-* recherche
-* tri
 
 ## Factory
-### modèle de code
+
+
 
 ## Directive
 
@@ -214,6 +236,8 @@ AngularJS contient de base un certain nombre de filtres :
         angular.module("global.directives").directive("myDirective", myDirective);
      
     })();
+
+
 ## Intercepteur
 
 ## Gestion des évenements
