@@ -140,6 +140,7 @@ Exercices :
 * afficher cette liste dans la vue dans l'ordre en utilisant un filtre fourni avec Angularjs  
 * [variante #1]() créer votre propre filtre pour n'afficher que les éléments inférieurs à 50  
 * [variante #2](http://jsfiddle.net/asicfr/nmxbnq7s/) créer votre propre filtre pour n'afficher que les éléments inférieurs à un paramètre passé au filtre  
+* [variante #3](http://jsfiddle.net/asicfr/ct17vhfe/) faites porter la fonction de filtre par le contrôleur  
 
 
 ## Injection, isolation etc.
