@@ -18,7 +18,7 @@ Faisons un tour sur le site d'angularjs afin de voir les ressources qu'il offre 
 [Site d'angularjs](https://angularjs.org/)
 
 
-## structure de base pour démarrer le développement d'une application Angularjs
+## Structure de base pour démarrer le développement d'une application Angularjs
 
     // S'isoler a l'aide d'une fonction anonyme auto executable pour ne pas poluer le contexte global
     (function() {
@@ -155,7 +155,22 @@ Pour éviter les conflits, mieux protéger votre code et le rendre portable et f
 
 
 ## Filtre
-### modèle de code
+
+AngularJS permet d'appliquer des post-traitements sur les données à afficher afin par exemple de forcer le texte en majuscule, ou en filtrant certains items suivant un critère.  
+La méthode est simple, il siffut d'utiliser le caractère « | » suivi de la fonction qui transforme la donnée.  
+Ex : 
+    <ul ng-repeat="personne in annuaire | orderBy: 'nom' ">
+      <li>{{personne.nom | uppercase}}</li>
+    </ul>
+
+AngularJS contient de base un certain nombre de filtres : 
+* date
+* monnaie 
+* nombre
+* minuscules
+* nombre maximum d’éléments
+* recherche
+* tri
 
 ## Factory
 ### modèle de code
