@@ -136,10 +136,10 @@ myApp.filter('monFiltre', function () {
 
 Exercices : 
 * créer un contrôleur contenant la liste des nombres suivants : 
-** 35, 10, 100, 25, 80, 41, 60, 11, 17, 20
-** afficher cette liste dans la vue dans l'ordre en utilisant un filtre fourni avec Angularjs
-** [variante #1] créer votre propre filtre pour n'afficher que les éléments inférieurs à 50
-** [variante #2](http://jsfiddle.net/asicfr/nmxbnq7s/) créer votre propre filtre pour n'afficher que les éléments inférieurs à un paramètre passé au filtre
+** 35, 10, 100, 25, 80, 41, 60, 11, 17, 20  
+* afficher cette liste dans la vue dans l'ordre en utilisant un filtre fourni avec Angularjs  
+* [variante #1]() créer votre propre filtre pour n'afficher que les éléments inférieurs à 50  
+* [variante #2](http://jsfiddle.net/asicfr/nmxbnq7s/) créer votre propre filtre pour n'afficher que les éléments inférieurs à un paramètre passé au filtre  
 
 
 ## Injection, isolation etc.
