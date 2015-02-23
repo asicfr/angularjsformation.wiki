@@ -107,11 +107,11 @@ AngularJS permet d'appliquer des post-traitements sur les données à afficher a
 La méthode est simple, il siffut d'utiliser le caractère « | » suivi de la fonction qui transforme la donnée.  
 Ex : 
 
-<code>
-<ul ng-repeat="personne in annuaire | orderBy: 'nom' ">  
+
+```<ul ng-repeat="personne in annuaire | orderBy: 'nom' ">  
    <li>{{personne.nom | uppercase}}</li>  
 </ul>
-</code>
+```
 
 
 AngularJS contient de base un certain nombre de filtres : 
